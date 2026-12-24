@@ -1,4 +1,5 @@
-"""Recita un poema con ElevenLabs respetando el verso: pausa al final de cada verso, sin cortes en las comas internas.
+"""Recita un poema con ElevenLabs respetando el verso: pausa al final de cada verso que cierra con puntuación,
+sin cortes en las comas internas ni donde la frase sigue en el verso siguiente (encabalgamiento).
 
 python3 recitar.py poema.txt salida.mp3 [--voz VOICE_ID|alias] [--modelo eleven_v4] [--verso 0.45] [--estrofa 0.95]
 
@@ -11,10 +12,10 @@ HZ = 24000
 
 
 def para_leer(verso):
-    """Sin comas internas; todo verso cierra con algún signo para que la voz marque el final."""
+    """Sin comas internas."""
     v = verso.strip()
     cuerpo, fin = re.match(r"(.*?)([.,;:!?…]*)$", v).groups()
-    return re.sub(r"\s+", " ", cuerpo.replace(",", "")) + (fin or ",")
+    return re.sub(r"\s+", " ", cuerpo.replace(",", "")) + fin
 
 
 def pedir(texto, voz, modelo):
@@ -54,7 +55,8 @@ alias = Path("~/.claude/skills/tts/voces_eleven.json").expanduser()
 voz = json.loads(alias.read_text()).get(a.voz, a.voz) if alias.exists() else a.voz
 
 estrofas = [[para_leer(v) for v in e.split("\n") if v.strip()] for e in re.split(r"\n\s*\n", Path(a.poema).read_text().strip())]
-texto = "\n\n".join("\n".join(e) for e in estrofas)
+# sin signo al final la frase sigue: se lee de corrido
+texto = "\n\n".join(re.sub(r"(?<=\w)\n", " ", "\n".join(e)) for e in estrofas)
 pcm, al = pedir(texto, voz, a.modelo)
 C, I, F = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
 assert "".join(C) == texto, "la alineación no coincide con el texto"

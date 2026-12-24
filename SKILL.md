@@ -8,7 +8,7 @@ description: Escribir poemas en español con métrica y rima exactas (soneto, d�
 No cuentes sílabas razonando: es lento, caro y sale mal. Escribí de oído y dejá que el script mida.
 
 1. Elegí la forma. Si no la piden: seguidilla o redondilla para algo breve, décima para humor o relato, soneto para algo solemne.
-2. Escribí el borrador de una, con imágenes concretas, sintaxis natural y sin ripios, y medilo (`S` es la carpeta de esta skill):
+2. Escribí el borrador de una, con imágenes concretas, sintaxis natural y sin ripios. Que cada verso cierre una idea: no separes el verbo de su objeto ("escribía / versos"). Medilo (`S` es la carpeta de esta skill):
    ```bash
    python3 $S/poema.py --revisar soneto <<'FIN'
    ...versos...
@@ -30,5 +30,5 @@ No cuentes sílabas razonando: es lento, caro y sale mal. Escribí de oído y de
 - Poemas de varias cuartetas o redondillas: revisá cada estrofa por separado.
 - Medir un poema libre o de otra forma: `python3 $S/metrica.py < poema.txt` (sílabas, rima consonante, rima asonante, verso).
 - Generar muchos poemas desde la terminal: `python3 $S/poema.py soneto "tema" [-m sonnet] [-v]`. Hace llamadas aparte con `claude -p`.
-- Recitarlo: `python3 $S/recitar.py poema.txt salida.mp3 [--voz VOICE_ID]` (ElevenLabs, gasta créditos). Pausa al final de cada verso y no en las comas internas; no le pases el poema crudo a un TTS común.
+- Recitarlo: `python3 $S/recitar.py poema.txt salida.mp3 [--voz VOICE_ID]` (ElevenLabs, gasta créditos). Pausa en los finales de verso con puntuación, no en las comas internas ni en los encabalgamientos; no le pases el poema crudo a un TTS común.
 - La rima usa pronunciación rioplatense (seseo y yeísmo).
