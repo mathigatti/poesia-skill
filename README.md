@@ -22,6 +22,14 @@ Un poema sobre este proyecto, en cuartetas: [texto](ejemplo/poema.txt) y 🔊 [a
 > canta con toda la boca<br>
 > y renguea al caminar.
 
+### Normal contra `--mejor`
+Misma décima, mismo tema ("una máquina que escribe poemas de oído y otra que le cuenta las sílabas"). Una corrida de cada modo, sin elegir ni retocar.
+
+| Normal (11 s, US$0,03) | `--mejor` (42 s, US$0,27) |
+|---|---|
+| Una máquina escribía<br>versos de oído, a los gritos,<br>y otra, con dos dedos fritos<br>de tanto contar, seguía.<br>«Te sobra un pie», le decía,<br>en el verso del zaguán».<br>La primera, con afán,<br>cambió zaguán por cocina;<br>y la otra contó en la harina<br>ocho migajas de pan. | Una máquina escribía<br>de oído, cada mañana,<br>versos sobre una manzana<br>que en la mesa se pudría.<br>Otra, enfrente, los medía<br>a golpes, sobre un cristal:<br>«Siete. Falta una. Está mal».<br>La primera olió la fruta,<br>tachó «roja», puso «enjuta»:<br>ocho golpes dio el metal. |
+| 🔊 [audio](ejemplo/comparacion/normal.mp3) | 🔊 [audio](ejemplo/comparacion/mejor.mp3) |
+
 ## Formas
 
 Cuarteta, redondilla, seguidilla, romance, lira, decima, soneto (se agregan en `FORMAS`).
@@ -56,7 +64,7 @@ En 8 temas, comparando a ciegas y en los dos órdenes, Opus prefirió `--mejor` 
 CorpusSonetosSigloDeOro y CorpusGeneralPoesiaLirica (bncolorado; la anotación del de sonetos es CC BY-NC), DISCO (pruizf), Martín Fierro (Gutenberg), FrequencyWords (hermitdave).
 
 ## Licencia
-- **Código, documentación y poema de ejemplo:** [MIT](LICENSE).
+- **Código, documentación y poemas de ejemplo:** [MIT](LICENSE).
 - **`data/rimas.json`:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Es una lista derivada (palabras filtradas y agrupadas por rima) de [FrequencyWords](https://github.com/hermitdave/FrequencyWords) de Hermit Dave (CC BY-SA 4.0) y de [DISCO](https://github.com/pruizf/disco) de Ruiz Fabo, Bermúdez Sabel, Martínez Cantón y Calvo Tello (CC BY 4.0).
-- **`ejemplo/poema.mp3`:** voz generada con ElevenLabs, sujeta a sus términos de uso. No está cubierto por la MIT.
+- **Audios de `ejemplo/`:** voz generada con ElevenLabs, sujeta a sus términos de uso. No están cubiertos por la MIT.
 - Los corpus usados en los tests no se distribuyen acá y tienen sus propias licencias.
