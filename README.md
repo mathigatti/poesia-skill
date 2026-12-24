@@ -9,13 +9,21 @@ Genera poemas en español con métrica y rima verificadas por código.
     python3 poema.py --revisar soneto < poema.txt   # solo mide, sin LLM
     python3 recitar.py poema.txt poema.mp3          # audio con ElevenLabs, pausando por verso
 
-Como skill de Claude Code: `git clone git@github.com:mathigatti/poesia-skill.git ~/.claude/skills/poesia`
+Como skill de Claude Code: `git clone https://github.com/mathigatti/poesia-skill ~/.claude/skills/poesia`
 
 Requiere Python 3 (sin dependencias) y, para generar desde la terminal, la CLI `claude`.
 
-En `ejemplo/` hay un poema en cuartetas sobre este proyecto, con audio.
+## Ejemplo
+Un poema sobre este proyecto, en cuartetas: [texto](ejemplo/poema.txt) y 🔊 [audio (mp3)](ejemplo/poema.mp3).
 
-Formas: cuarteta, redondilla, seguidilla, romance, lira, decima, soneto (se agregan en `FORMAS`).
+> Tengo una máquina loca<br>
+> que hace versos sin contar;<br>
+> canta con toda la boca<br>
+> y renguea al caminar.
+
+## Formas
+
+Cuarteta, redondilla, seguidilla, romance, lira, decima, soneto (se agregan en `FORMAS`).
 
 ## Cómo funciona
 1. El LLM escribe el borrador sin razonar, con un poema clásico de molde.
@@ -33,3 +41,9 @@ Formas: cuarteta, redondilla, seguidilla, romance, lira, decima, soneto (se agre
 
 ## Datos
 CorpusSonetosSigloDeOro y CorpusGeneralPoesiaLirica (bncolorado; la anotación del de sonetos es CC BY-NC), DISCO (pruizf), Martín Fierro (Gutenberg), FrequencyWords (hermitdave).
+
+## Licencia
+- **Código, documentación y poema de ejemplo:** [MIT](LICENSE).
+- **`data/rimas.json`:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Es una lista derivada (palabras filtradas y agrupadas por rima) de [FrequencyWords](https://github.com/hermitdave/FrequencyWords) de Hermit Dave (CC BY-SA 4.0) y de [DISCO](https://github.com/pruizf/disco) de Ruiz Fabo, Bermúdez Sabel, Martínez Cantón y Calvo Tello (CC BY 4.0).
+- **`ejemplo/poema.mp3`:** voz generada con ElevenLabs, sujeta a sus términos de uso. No está cubierto por la MIT.
+- Los corpus usados en los tests no se distribuyen acá y tienen sus propias licencias.
