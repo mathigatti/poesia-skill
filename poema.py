@@ -15,6 +15,7 @@ UMBRAL = 0.5     # licencia máxima: acepta 92% de versos clásicos y 0,1% de ve
 # metros por verso, esquema ('-' = suelto), tipo de rima, ejemplo
 FORMAS = {
     "redondilla": ([8] * 4, "abba", "consonante", "Hombres necios que acusáis\na la mujer sin razón,\nsin ver que sois la ocasión\nde lo mismo que culpáis"),
+    "cuarteta": ([8] * 4, "abab", "consonante", "Yo soy un hombre sincero\nde donde crece la palma,\ny antes de morirme quiero\nechar mis versos del alma"),
     "seguidilla": ([7, 5, 7, 5], "-a-a", "asonante", "Pues andáis en las palmas,\nángeles santos,\nque se duerme mi niño,\ntened los ramos"),
     "romance": ([8] * 8, "-a-a-a-a", "asonante", "Siendo mozo Alvargonzález,\ndueño de mediana hacienda,\nque en otras tierras se dice\nbienestar y aquí opulencia,\nen la feria de Berlanga\nprendóse de una doncella,\ny la tomó por mujer\nal año de conocerla"),
     "lira": ([7, 11, 7, 7, 11], "abaBB".lower(), "consonante", "¡Qué descansada vida\nla del que huye del mundanal ruïdo,\ny sigue la escondida\nsenda, por donde han ido\nlos pocos sabios que en el mundo han sido!"),

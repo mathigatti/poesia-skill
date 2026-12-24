@@ -1,6 +1,6 @@
 ---
 name: poesia
-description: Escribir poemas en español con métrica y rima exactas (soneto, décima, lira, romance, redondilla, seguidilla), o medir sílabas y rimas de un poema existente. Usar cuando pidan un poema, versos, una copla o letra con forma fija en español, contar sílabas métricas o revisar rimas.
+description: Escribir poemas en español con métrica y rima exactas (soneto, décima, lira, romance, cuarteta, redondilla, seguidilla), o medir sílabas y rimas de un poema existente. Usar cuando pidan un poema, versos, una copla o letra con forma fija en español, contar sílabas métricas o revisar rimas.
 ---
 
 # Poesía en español
@@ -20,12 +20,14 @@ No cuentes sílabas razonando: es lento, caro y sale mal. Escribí de oído y de
 | Forma | Sílabas | Rima |
 |---|---|---|
 | redondilla | 8 | abba consonante |
+| cuarteta | 8 | abab consonante |
 | seguidilla | 7-5-7-5 | -a-a asonante |
 | romance | 8 (8 versos) | -a-a-a-a asonante |
 | lira | 7-11-7-7-11 | ababb consonante |
 | decima | 8 | abbaaccddc consonante |
 | soneto | 11 | abba abba cdc dcd consonante |
 
+- Poemas de varias cuartetas o redondillas: revisá cada estrofa por separado.
 - Medir un poema libre o de otra forma: `python3 $S/metrica.py < poema.txt` (sílabas, rima consonante, rima asonante, verso).
 - Generar muchos poemas desde la terminal: `python3 $S/poema.py soneto "tema" [-m sonnet] [-v]`. Hace llamadas aparte con `claude -p`.
 - La rima usa pronunciación rioplatense (seseo y yeísmo).

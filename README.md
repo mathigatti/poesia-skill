@@ -12,9 +12,9 @@ Como skill de Claude Code: `git clone git@github.com:mathigatti/poesia-skill.git
 
 Requiere Python 3 (sin dependencias) y, para generar desde la terminal, la CLI `claude`.
 
-En `ejemplo/` hay un soneto sobre este proyecto, con audio.
+En `ejemplo/` hay un poema en cuartetas sobre este proyecto, con audio.
 
-Formas: redondilla, seguidilla, romance, lira, decima, soneto (se agregan en `FORMAS`).
+Formas: cuarteta, redondilla, seguidilla, romance, lira, decima, soneto (se agregan en `FORMAS`).
 
 ## Cómo funciona
 1. El LLM escribe el borrador sin razonar, con un poema clásico de molde.
