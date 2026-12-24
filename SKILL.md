@@ -30,4 +30,5 @@ No cuentes sílabas razonando: es lento, caro y sale mal. Escribí de oído y de
 - Poemas de varias cuartetas o redondillas: revisá cada estrofa por separado.
 - Medir un poema libre o de otra forma: `python3 $S/metrica.py < poema.txt` (sílabas, rima consonante, rima asonante, verso).
 - Generar muchos poemas desde la terminal: `python3 $S/poema.py soneto "tema" [-m sonnet] [-v]`. Hace llamadas aparte con `claude -p`.
+- Recitarlo: `python3 $S/recitar.py poema.txt salida.mp3 [--voz VOICE_ID]` (ElevenLabs, gasta créditos). Pausa al final de cada verso y no en las comas internas; no le pases el poema crudo a un TTS común.
 - La rima usa pronunciación rioplatense (seseo y yeísmo).

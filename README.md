@@ -7,6 +7,7 @@ Genera poemas en español con métrica y rima verificadas por código.
     python3 metrica.py < poema.txt        # sílabas, rima consonante y asonante por verso
 
     python3 poema.py --revisar soneto < poema.txt   # solo mide, sin LLM
+    python3 recitar.py poema.txt poema.mp3          # audio con ElevenLabs, pausando por verso
 
 Como skill de Claude Code: `git clone git@github.com:mathigatti/poesia-skill.git ~/.claude/skills/poesia`
 
