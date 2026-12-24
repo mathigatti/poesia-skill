@@ -2,7 +2,7 @@
 
 Genera poemas en español con métrica y rima verificadas por código.
 
-    python3 poema.py soneto "una heladera vieja durante un apagón" -v
+    python3 poema.py pareados "una heladera vieja durante un apagón" -v
     python3 poema.py decima "un pulpo" -m sonnet
     python3 poema.py soneto "un volcán en la frontera" --mejor   # el mejor poema posible, sin apuro
     python3 metrica.py < poema.txt        # sílabas, rima consonante y asonante por verso
@@ -23,16 +23,16 @@ Un poema sobre este proyecto, en cuartetas: [texto](ejemplo/poema.txt) y 🔊 [a
 > y renguea al caminar.
 
 ### Normal contra `--mejor`
-Misma décima, mismo tema ("una máquina que escribe poemas de oído y otra que le cuenta las sílabas"). Una corrida de cada modo, sin elegir ni retocar.
+Pareados octosílabos (AABBCCDD), mismo tema ("una máquina que escribe poemas de oído y otra que le cuenta las sílabas"). Una corrida de cada modo, sin elegir ni retocar.
 
-| Normal (10 s, US$0,03) | `--mejor` (47 s, US$0,29) |
+| Normal (6 s, US$0,01) | `--mejor` (35 s, US$0,27) |
 |---|---|
-| Una máquina en la mesa<br>canta versos al oído;<br>otra escucha cada ruido<br>y con los dedos lo pesa.<br>Si sobra un golpe, no cesa:<br>marca en rojo el eslabón,<br>le devuelve la canción<br>y la primera, sin queja,<br>cambia «cordero» y «oveja»<br>y vuelve a entrar en el son. | Yo escribo de oído, hermana,<br>vos me contás con los dedos;<br>tengo un miedo entre mis miedos:<br>que un hiato abra la ventana.<br>Cuando acierto, una campana;<br>si fallo, rojo el tablero.<br>Borro el verso, busco, espero,<br>te canto el nuevo bajito;<br>suena el bronce: ya está escrito,<br>sé que me escuchaste entero. |
+| Una máquina en el cuarto<br>escribe versos de parto;<br>otra, sentada a la mesa,<br>cuenta sílabas y pesa.<br>La primera silba un tango,<br>mete una rana en el fango;<br>la segunda, con los dedos,<br>le corrige los enredos. | Una máquina cantaba<br>y la otra, atenta, contaba;<br>una escribe lo que suena,<br>la otra tacha con la antena.<br>«Son nueve con "todavía",<br>poné "aún" y es melodía».<br>Y la primera, al oído:<br>«¿Cuánto mide este ladrido?». |
 | 🔊 [audio](ejemplo/comparacion/normal.mp3) | 🔊 [audio](ejemplo/comparacion/mejor.mp3) |
 
 ## Formas
 
-Cuarteta, redondilla, seguidilla, romance, lira, decima, soneto (se agregan en `FORMAS`).
+Pareados, cuarteta, redondilla, seguidilla, romance, lira, decima, soneto (se agregan en `FORMAS`).
 
 ## Cómo funciona
 1. El LLM escribe el borrador sin razonar, con un poema clásico de molde.

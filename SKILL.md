@@ -1,13 +1,13 @@
 ---
 name: poesia
-description: Escribir poemas en español con métrica y rima exactas (soneto, décima, lira, romance, cuarteta, redondilla, seguidilla), o medir sílabas y rimas de un poema existente. Usar cuando pidan un poema, versos, una copla o letra con forma fija en español, contar sílabas métricas o revisar rimas.
+description: Escribir poemas en español con métrica y rima exactas (soneto, décima, lira, romance, pareados, cuarteta, redondilla, seguidilla), o medir sílabas y rimas de un poema existente. Usar cuando pidan un poema, versos, una copla o letra con forma fija en español, contar sílabas métricas o revisar rimas.
 ---
 
 # Poesía en español
 
 No cuentes sílabas razonando: es lento, caro y sale mal. Escribí de oído y dejá que el script mida.
 
-1. Elegí la forma. Si no la piden: seguidilla o redondilla para algo breve, décima para humor o relato, soneto para algo solemne.
+1. Elegí la forma. Si no la piden: pareados o cuartetas, que son octosílabos con rima fácil de oír. Décima o soneto solo si los piden o el tono lo justifica.
 2. Escribí el borrador de una, con imágenes concretas, sintaxis natural y sin ripios. Que cada verso cierre una idea: no separes el verbo de su objeto ("escribía / versos"). Medilo (`S` es la carpeta de esta skill):
    ```bash
    python3 $S/poema.py --revisar soneto <<'FIN'
@@ -19,6 +19,7 @@ No cuentes sílabas razonando: es lento, caro y sale mal. Escribí de oído y de
 
 | Forma | Sílabas | Rima |
 |---|---|---|
+| pareados | 8 (8 versos) | aabbccdd consonante |
 | redondilla | 8 | abba consonante |
 | cuarteta | 8 | abab consonante |
 | seguidilla | 7-5-7-5 | -a-a asonante |

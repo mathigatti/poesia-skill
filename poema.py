@@ -15,6 +15,7 @@ UMBRAL = 0.5     # licencia máxima: acepta 92% de versos clásicos y 0,1% de ve
 
 # metros por verso, esquema ('-' = suelto), tipo de rima, ejemplo
 FORMAS = {
+    "pareados": ([8] * 8, "aabbccdd", "consonante", "Canta el gallo en el corral,\nse despierta el animal;\nsale el sol por la ventana,\nhuele a pan en la mañana.\nMi abuelo calienta el mate,\nla abuela corta el tomate,\nllega el perro del vecino\ny se acuesta en el camino."),
     "redondilla": ([8] * 4, "abba", "consonante", "Hombres necios que acusáis\na la mujer sin razón,\nsin ver que sois la ocasión\nde lo mismo que culpáis"),
     "cuarteta": ([8] * 4, "abab", "consonante", "Yo soy un hombre sincero\nde donde crece la palma,\ny antes de morirme quiero\nechar mis versos del alma"),
     "seguidilla": ([7, 5, 7, 5], "-a-a", "asonante", "Pues andáis en las palmas,\nángeles santos,\nque se duerme mi niño,\ntened los ramos"),
@@ -37,7 +38,7 @@ def describir(forma):
 
 
 def prompt_borrador(forma, tema, ejemplo=True):
-    p = f"Escribí una {describir(forma)}.\nTema: {tema}."
+    p = f"Escribí un poema. Forma: {describir(forma)}.\nTema: {tema}."
     return p + (f"\n\nMolde métrico (copiá la forma, no el contenido):\n{FORMAS[forma][3]}" if ejemplo else "") + f"\n\n{REGLA}"
 
 
