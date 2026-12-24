@@ -15,8 +15,8 @@ ENFOQUES = [
     "melancólico y sobrio, sin nombrar nunca la emoción",
 ]
 CRITERIO = ("Criterio: que se entienda a la primera lectura y cada frase tenga sentido literal; imágenes propias y precisas; "
-            "fidelidad al tema; cierre fuerte. Castigá palabras puestas para rimar, frases forzadas, versos que cortan mal la frase, "
-            "clichés y vaguedades.")
+            "fidelidad al tema; cierre fuerte. Castigá palabras puestas para rimar, frases forzadas, "
+            "clichés y vaguedades. Falta grave: que un final de verso parta la frase (verbo / complemento, sustantivo / adjetivo).")
 JURADO = "Sos un jurado de poesía en español, severo y concreto."
 
 

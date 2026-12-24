@@ -25,9 +25,9 @@ Un poema sobre este proyecto, en cuartetas: [texto](ejemplo/poema.txt) y 🔊 [a
 ### Normal contra `--mejor`
 Misma décima, mismo tema ("una máquina que escribe poemas de oído y otra que le cuenta las sílabas"). Una corrida de cada modo, sin elegir ni retocar.
 
-| Normal (11 s, US$0,03) | `--mejor` (42 s, US$0,27) |
+| Normal (10 s, US$0,03) | `--mejor` (47 s, US$0,29) |
 |---|---|
-| Una máquina escribía<br>versos de oído, a los gritos,<br>y otra, con dos dedos fritos<br>de tanto contar, seguía.<br>«Te sobra un pie», le decía,<br>en el verso del zaguán».<br>La primera, con afán,<br>cambió zaguán por cocina;<br>y la otra contó en la harina<br>ocho migajas de pan. | Una máquina escribía<br>de oído, cada mañana,<br>versos sobre una manzana<br>que en la mesa se pudría.<br>Otra, enfrente, los medía<br>a golpes, sobre un cristal:<br>«Siete. Falta una. Está mal».<br>La primera olió la fruta,<br>tachó «roja», puso «enjuta»:<br>ocho golpes dio el metal. |
+| Una máquina en la mesa<br>canta versos al oído;<br>otra escucha cada ruido<br>y con los dedos lo pesa.<br>Si sobra un golpe, no cesa:<br>marca en rojo el eslabón,<br>le devuelve la canción<br>y la primera, sin queja,<br>cambia «cordero» y «oveja»<br>y vuelve a entrar en el son. | Yo escribo de oído, hermana,<br>vos me contás con los dedos;<br>tengo un miedo entre mis miedos:<br>que un hiato abra la ventana.<br>Cuando acierto, una campana;<br>si fallo, rojo el tablero.<br>Borro el verso, busco, espero,<br>te canto el nuevo bajito;<br>suena el bronce: ya está escrito,<br>sé que me escuchaste entero. |
 | 🔊 [audio](ejemplo/comparacion/normal.mp3) | 🔊 [audio](ejemplo/comparacion/mejor.mp3) |
 
 ## Formas
@@ -38,6 +38,8 @@ Cuarteta, redondilla, seguidilla, romance, lira, decima, soneto (se agregan en `
 1. El LLM escribe el borrador sin razonar, con un poema clásico de molde.
 2. `metrica.py` mide y busca rimas (~10.000 versos/s, gratis).
 3. Si algo falla, el LLM reescribe solo esos versos (2 alternativas, con sugerencias de `data/rimas.json`). Hasta 2 vueltas.
+
+El prompt pide que cada verso cierre una idea, y los moldes son poemas que ya lo hacen. En 12 temas, los finales que cortaban la frase ("una máquina escribía / de oído") bajaron de 11 a 0 sobre 102 versos (`tests/cortes.py`, juez automático).
 
 ### Modo `--mejor`
 Escribe 6 borradores con enfoques distintos (`-n` para cambiarlo), un jurado del mismo modelo elige dos y los critica, se reescriben, y una votación final decide. Todo pasa por el mismo verificador.

@@ -19,11 +19,15 @@ FORMAS = {
     "cuarteta": ([8] * 4, "abab", "consonante", "Yo soy un hombre sincero\nde donde crece la palma,\ny antes de morirme quiero\nechar mis versos del alma"),
     "seguidilla": ([7, 5, 7, 5], "-a-a", "asonante", "Pues andáis en las palmas,\nángeles santos,\nque se duerme mi niño,\ntened los ramos"),
     "romance": ([8] * 8, "-a-a-a-a", "asonante", "Siendo mozo Alvargonzález,\ndueño de mediana hacienda,\nque en otras tierras se dice\nbienestar y aquí opulencia,\nen la feria de Berlanga\nprendóse de una doncella,\ny la tomó por mujer\nal año de conocerla"),
-    "lira": ([7, 11, 7, 7, 11], "abaBB".lower(), "consonante", "¡Qué descansada vida\nla del que huye del mundanal ruïdo,\ny sigue la escondida\nsenda, por donde han ido\nlos pocos sabios que en el mundo han sido!"),
-    "decima": ([8] * 10, "abbaaccddc", "consonante", "Cuentan de un sabio que un día\ntan pobre y mísero estaba,\nque sólo se sustentaba\nde unas hierbas que cogía.\n¿Habrá otro, entre sí decía,\nmás pobre y triste que yo?\nY cuando el rostro volvió,\nhalló la respuesta, viendo\nque iba otro sabio cogiendo\nlas hojas que él arrojó"),
+    "lira": ([7, 11, 7, 7, 11], "abaBB".lower(), "consonante", "En una noche oscura,\ncon ansias, en amores inflamada,\n¡oh dichosa ventura!,\nsalí sin ser notada,\nestando ya mi casa sosegada."),
+    "decima": ([8] * 10, "abbaaccddc", "consonante", "Yo sueño que estoy aquí\ndestas prisiones cargado,\ny soñé que en otro estado\nmás lisonjero me vi.\n¿Qué es la vida? Un frenesí.\n¿Qué es la vida? Una ilusión,\nuna sombra, una ficción,\ny el mayor bien es pequeño;\nque toda la vida es sueño,\ny los sueños, sueños son."),
     "soneto": ([11] * 14, "abbaabbacdcdcd", "consonante", "Detente, sombra de mi bien esquivo,\nimagen del hechizo que más quiero,\nbella ilusión por quien alegre muero,\ndulce ficción por quien penosa vivo.\nSi al imán de tus gracias atractivo\nsirve mi pecho de obediente acero,\n¿para qué me enamoras lisonjero,\nsi has de burlarme luego fugitivo?\nMas blasonar no puedes satisfecho\nde que triunfa de mí tu tiranía;\nque aunque dejas burlado el lazo estrecho\nque tu forma fantástica ceñía,\npoco importa burlar brazos y pecho\nsi te labra prisión mi fantasía."),
 }
 SISTEMA = "Sos un poeta con oído perfecto para la métrica del español. Imágenes concretas, sintaxis natural, sin ripios ni frases hechas. Escribís de inmediato, de oído, sin deliberar. Respondés solo con versos, uno por línea, sin título ni comentarios."
+
+REGLA = ("Regla principal: cada verso es una unidad de sentido y termina donde uno haría una pausa al hablar. Nunca separes entre dos versos "
+         "el verbo de su complemento, el sustantivo de su adjetivo, ni una preposición de lo que sigue. "
+         "Mal: «El vecino abrió / la puerta del patio». Bien: «Abrió la puerta el vecino, / entró la luz en el patio».")
 
 
 def describir(forma):
@@ -34,7 +38,7 @@ def describir(forma):
 
 def prompt_borrador(forma, tema, ejemplo=True):
     p = f"Escribí una {describir(forma)}.\nTema: {tema}."
-    return p + (f"\n\nMolde métrico (copiá la forma, no el contenido):\n{FORMAS[forma][3]}" if ejemplo else "")
+    return p + (f"\n\nMolde métrico (copiá la forma, no el contenido):\n{FORMAS[forma][3]}" if ejemplo else "") + f"\n\n{REGLA}"
 
 
 def partir(t):
@@ -87,7 +91,7 @@ def prompt_reparar(versos, forma, tema, mal, banco=True, alt=2):
             sug = sugerencias(k, tipo, set(fin)) if banco else []
             if sug: s += f" (p. ej. {', '.join(sug)})"
         L.append(s)
-    L.append(f"\nPara cada uno da {alt} alternativas que sigan la frase y el sentido de los versos vecinos. Las primeras alternativas de todos los versos tienen que funcionar juntas; las segundas también. Con la puntuación que corresponda. Formato, una por línea: número|verso. Escribí directo, nada más.")
+    L.append(f"\n{REGLA}\n\nPara cada uno da {alt} alternativas que sigan la frase y el sentido de los versos vecinos. Las primeras alternativas de todos los versos tienen que funcionar juntas; las segundas también. Con la puntuación que corresponda. Formato, una por línea: número|verso. Escribí directo, nada más.")
     return "\n".join(L)
 
 
