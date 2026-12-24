@@ -31,4 +31,5 @@ No cuentes sílabas razonando: es lento, caro y sale mal. Escribí de oído y de
 - Medir un poema libre o de otra forma: `python3 $S/metrica.py < poema.txt` (sílabas, rima consonante, rima asonante, verso).
 - Generar muchos poemas desde la terminal: `python3 $S/poema.py soneto "tema" [-m sonnet] [-v]`. Hace llamadas aparte con `claude -p`.
 - Recitarlo: `python3 $S/recitar.py poema.txt salida.mp3 [--voz VOICE_ID]` (ElevenLabs, gasta créditos). Pausa en los finales de verso con puntuación, no en las comas internas ni en los encabalgamientos; no le pases el poema crudo a un TTS común.
+- Si piden el mejor poema posible o calidad por sobre velocidad: `python3 $S/poema.py soneto "tema" --mejor` (30 a 50 s, unos US$0,30 con Opus). Más borradores con `-n 10`.
 - La rima usa pronunciación rioplatense (seseo y yeísmo).

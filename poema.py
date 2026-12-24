@@ -1,14 +1,15 @@
 """Genera poemas en español con métrica y rima verificadas.
 
 python3 poema.py soneto "un colectivo vacío a la madrugada" [-m opus] [-v]
+python3 poema.py soneto "tema" --mejor [-n 6]     # lento y más caro: varios borradores, jurado y reescritura
 python3 poema.py --revisar soneto < poema.txt     # solo mide, sin llamar al LLM
 """
-import collections, json, re, sys
+import argparse, collections, json, re, sys, time
 from pathlib import Path
 from llm import llm
 from metrica import contar, costo, palabras, rima, ultima
 
-MODELOS = {"haiku": "claude-haiku-4-5", "sonnet": "claude-sonnet-5-6", "opus": "claude-opus-5-6"}
+MODELOS = {"haiku": "claude-haiku-4-5", "sonnet": "claude-sonnet-5-6", "opus": "claude-opus-5-6", "fable": "claude-fable-5-2"}
 BANCO = json.loads((Path(__file__).parent / "data/rimas.json").read_text())
 UMBRAL = 0.5     # licencia máxima: acepta 92% de versos clásicos y 0,1% de versos rotos
 
@@ -142,11 +143,20 @@ def informe(versos, forma):
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--revisar" and sys.argv[2] in FORMAS:
         s = informe(partir(sys.stdin.read()), sys.argv[2]); print(s); sys.exit(s != "OK")
-    a = [x for x in sys.argv[1:] if x != "-v"]
-    mod = a.pop(a.index("-m") + 1) if "-m" in a else "opus"
-    a = [x for x in a if x != "-m"]
-    if len(a) < 2 or a[0] not in FORMAS: sys.exit(f"uso: poema.py <{'|'.join(FORMAS)}> \"tema\" [-m haiku|sonnet|opus] [-v]")
-    r = generar(a[0], " ".join(a[1:]), mod)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("forma", choices=FORMAS)
+    ap.add_argument("tema", nargs="+")
+    ap.add_argument("-m", "--modelo", choices=MODELOS, default="opus", help="fable requiere créditos de uso")
+    ap.add_argument("--mejor", action="store_true", help="el mejor poema posible, sin apuro")
+    ap.add_argument("-n", type=int, default=6, help="borradores en --mejor (más = mejor y más caro)")
+    ap.add_argument("-v", action="store_true", help="muestra tokens, costo y tiempo")
+    a = ap.parse_args()
+    t = time.time()
+    if a.mejor:
+        from mejor import mejor
+        r = mejor(a.forma, " ".join(a.tema), a.modelo, max(1, a.n), lambda s: print(f"[{s}]", file=sys.stderr, flush=True))
+    else:
+        r = generar(a.forma, " ".join(a.tema), a.modelo)
     print("\n".join(r["versos"]))
     if r["mal"]: print("\n[quedaron fallas]", {i + 1: p for i, p in r["mal"].items()}, file=sys.stderr)
-    if "-v" in sys.argv: print(f"\n[{r['llamadas']} llamadas, {r['out']} tokens de salida, US${r['usd']:.4f}, {r['s']:.1f}s]", file=sys.stderr)
+    if a.v: print(f"\n[{r['llamadas']} llamadas, {r['out']} tokens de salida, US${r['usd']:.4f}, {time.time() - t:.1f}s]", file=sys.stderr)
